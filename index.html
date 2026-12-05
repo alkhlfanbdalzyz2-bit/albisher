@@ -1123,7 +1123,7 @@ const AUD=new Audio();AUD.preload='auto';AUD.setAttribute('playsinline','');
 function listFor(name){if(name==='__cur')return queue.length?queue:ALL;if(name==='latest')return LATEST.map(byKey).filter(Boolean);if(name==='favs')return favs().map(byKey).filter(Boolean);if(name==='search')return searchList;if(name&&name.startsWith('lecture-'))return L.lecture.filter(x=>x.kind===name.slice(8));return L[name]||ALL}
 window.onYouTubeIframeAPIReady=function(){mpCreate();yt=new YT.Player('ytp',{width:200,height:200,playerVars:{playsinline:1,controls:0,rel:0,disablekb:1},events:{onReady:()=>{ytReady=true;if(pending){const p=pending;pending=null;ytLoad(p)}},onStateChange:onYtState,onError:()=>{toast('تعذر التشغيل، جرّب المشاهدة');setBtn('play')}}})};
 (function(){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.async=true;document.head.appendChild(s)})();
-function route(k,listName){const it=byKey(k);if(!it)return;if(it.type==='surah'||!ytId(it.yt))playKey(k,listName);else openVideoKey(k,listName)}
+function route(k,listName){const it=byKey(k);if(!it)return;if(ytId(it.yt))openVideoKey(k,listName);else playKey(k,listName)}
 function playKey(k,listName,start=0){const it=byKey(k);if(!it)return;queue=listFor(listName);qi=queue.findIndex(x=>key(x)===k);if(qi<0){queue=[it];qi=0}play(it,start)}
 function play(it,start=0){
   stopEngines();playingKey=key(it);userPaused=false;showPlayer(it);setBtn('load');
@@ -1191,6 +1191,7 @@ function showVideo(start=0){const it=mq[mi],id=ytId(it.yt);
   else if(mp)mPending={videoId:id,startSeconds:start};
   else{mFallback=true;$('m-vid').innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&start=${Math.floor(start)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube"></iframe>`}
   st.set('bader-last',{k:key(it),t:start,v:1});
+  if(it.type==='surah'){const hh=st.get('bader-listened',[]);if(!hh.includes(it.id)){hh.push(it.id);st.set('bader-listened',hh)}document.querySelectorAll('.surah[data-play="'+key(it)+'"]').forEach(x=>x.classList.add('done'))}
   if(!mOpen){mOpen=true;$('mback').classList.add('open');document.body.style.overflow='hidden';try{history.pushState({p:current,m:1},'')}catch(e){}}
   const c=$('m-q').querySelector('.cur');if(c)setTimeout(()=>c.scrollIntoView({block:'nearest'}),60);$('mback').querySelector('.modal').scrollTop=0}
 function mNext(auto){if(mi<mq.length-1){mi++;showVideo(0)}else if(auto)toast('انتهت القائمة')}
