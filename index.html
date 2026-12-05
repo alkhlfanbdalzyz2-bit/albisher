@@ -413,19 +413,44 @@ footer a{color:#F2D893}
 .pl-bar i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#F2D893;box-shadow:0 0 8px rgba(242,216,147,.7)}
 #ytp-wrap{position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0;pointer-events:none}
 
-/* ═══ نافذة الفيديو ═══ */
-.mback{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+/* ═══ صفحة الفيديو (مثل النفيس) ═══ */
+.mback{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
 .mback.open{opacity:1;pointer-events:auto}
-.modal{width:100%;max-width:860px;border-radius:24px;overflow:hidden;background:var(--ob2);border:1px solid rgba(217,180,95,.35);color:#F3E9CF;transform:scale(.96);transition:transform .25s}
+.modal{width:100%;max-width:880px;max-height:calc(100vh - 32px);overflow-y:auto;border-radius:26px;background:linear-gradient(180deg,#111714,#0A0E0C);border:1px solid rgba(217,180,95,.35);color:#F3E9CF;transform:translateY(18px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .mback.open .modal{transform:none}
-.mh{display:flex;align-items:center;gap:10px;padding:12px 14px}
-.mh h3{flex:1;margin:0;font-family:var(--font-display);font-weight:600;font-size:.95rem;line-height:1.5}
-.mh button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.mh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(10,14,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(217,180,95,.15)}
+.mh .mk{flex:0 0 30px;height:30px;-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;background:var(--gold-btn)}
+.mh .mtt{flex:1;min-width:0}
+.mh h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:.95rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mh small{display:block;font-size:.74rem;font-weight:600;color:#D9B45F;margin-top:1px}
+.mh button{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(217,180,95,.2)}
 .vid{position:relative;aspect-ratio:16/9;background:#000}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.mf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
-.mf small{color:#D9B45F;font-weight:600}
-.mf a{height:38px;padding:0 16px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:.84rem;font-weight:600}
+.vid iframe,.vid>div{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.mctl{display:flex;align-items:center;gap:8px;padding:14px}
+.mctl .nb{flex:1;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font-display);font-weight:600;font-size:.9rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.mctl .nb.gold{background:var(--gold-btn);color:#15110A;border-color:transparent;box-shadow:0 8px 20px rgba(217,180,95,.3)}
+.mctl .nb:disabled{opacity:.35}
+.mctl .nb svg{width:16px;height:16px;fill:currentColor}
+.mctl .rb{flex:0 0 48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#F2D893}
+.mctl .rb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.mctl .rb.on svg{fill:currentColor}
+.mctl .rb.yt svg{fill:#ff3b3b;stroke:none}
+.auto{display:flex;align-items:center;justify-content:space-between;margin:0 14px 6px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.04);font-size:.84rem;font-weight:600;color:#D6CBAE}
+.sw{position:relative;width:46px;height:26px;border-radius:999px;background:rgba(255,255,255,.15);transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#F3E9CF;transition:transform .2s}
+.sw.on{background:#D9B45F}.sw.on::after{transform:translateX(-20px)}
+.mq-h{margin:14px 16px 8px;font-family:var(--font-display);font-weight:700;font-size:1rem;color:#F2D893}
+.mq{display:grid;gap:8px;padding:0 14px 18px}
+.mqi{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;text-align:right;border:1px solid transparent;transition:background .15s}
+.mqi:active{background:rgba(255,255,255,.05)}
+.mqi.cur{background:rgba(217,180,95,.1);border-color:rgba(217,180,95,.35)}
+.mqi .qt{position:relative;flex:0 0 96px;height:54px;border-radius:10px;overflow:hidden;background:#000}
+.mqi .qt img{width:100%;height:100%;object-fit:cover}
+.mqi .qt span{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.55);color:#F2D893;font-size:.7rem;font-weight:700}
+.mqi.cur .qt span{display:grid}
+.mqi b{flex:1;min-width:0;font-family:var(--font-display);font-weight:600;font-size:.86rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mqi .qn{flex:0 0 22px;font-size:.78rem;color:rgba(243,233,207,.45);text-align:center;font-weight:600}
+@media (max-width:700px){.mback{padding:0;place-items:stretch}.modal{max-height:none;height:100%;border-radius:0;border:0;padding-top:env(safe-area-inset-top,0px)}.mh{top:calc(-1 * env(safe-area-inset-top,0px))}}
 
 .toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + var(--safe-b) + 100px);z-index:120;transform:translate(-50%,20px);padding:11px 18px;border-radius:999px;background:#F3E9CF;color:#14110B;font-weight:600;font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .25s;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -600,10 +625,18 @@ footer a{color:#F2D893}
 </section>
 
 <div class="mback" id="mback">
-  <section class="modal" role="dialog" aria-modal="true">
-    <div class="mh"><h3 id="m-title">—</h3><button id="m-close" aria-label="إغلاق"><svg class="i" style="width:18px;height:18px"><use href="#i-x"/></svg></button></div>
-    <div class="vid"><iframe id="m-yt" src="" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    <div class="mf"><small id="m-sub"></small><a id="m-link" target="_blank" rel="noopener">فتح في يوتيوب ↗</a></div>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="mh"><span class="mk"></span><div class="mtt"><h3 id="m-title">—</h3><small id="m-sub"></small></div><button id="m-close" aria-label="إغلاق"><svg class="i" style="width:18px;height:18px"><use href="#i-x"/></svg></button></div>
+    <div class="vid" id="m-vid"><div id="m-host"></div></div>
+    <div class="mctl">
+      <button class="nb" id="m-prev"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#i-prev"/></svg>السابق</button>
+      <button class="nb gold" id="m-next">التالي<svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#i-next"/></svg></button>
+      <button class="rb" id="m-fav" aria-label="المفضلة"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></button>
+      <a class="rb yt" id="m-link" target="_blank" rel="noopener" aria-label="فتح في يوتيوب"><svg viewBox="0 0 24 24"><use href="#s-yt"/></svg></a>
+    </div>
+    <div class="auto"><span>التشغيل التلقائي للتالي</span><button class="sw on" id="m-auto" role="switch" aria-checked="true" aria-label="التشغيل التلقائي"></button></div>
+    <div class="mq-h" id="m-qh">قائمة التشغيل</div>
+    <div class="mq" id="m-q"></div>
   </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -962,9 +995,10 @@ function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classLis
    2) يوتيوب مخفي (yt:) — احتياطي لما ما يكون فيه ملف صوتي */
 let yt=null,ytReady=false,queue=[],qi=-1,playingKey=null,tick=null,isPlaying=false,engine=null,userPaused=false,pending=null;
 const AUD=new Audio();AUD.preload='auto';AUD.setAttribute('playsinline','');
-function listFor(name){if(name==='latest')return LATEST.map(byKey).filter(Boolean);if(name==='favs')return favs().map(byKey).filter(Boolean);if(name==='search')return searchList;if(name&&name.startsWith('lecture-'))return L.lecture.filter(x=>x.kind===name.slice(8));return L[name]||ALL}
-window.onYouTubeIframeAPIReady=function(){yt=new YT.Player('ytp',{width:200,height:200,playerVars:{playsinline:1,controls:0,rel:0,disablekb:1},events:{onReady:()=>{ytReady=true;if(pending){const p=pending;pending=null;ytLoad(p)}},onStateChange:onYtState,onError:()=>{toast('تعذر التشغيل، جرّب المشاهدة');setBtn('play')}}})};
+function listFor(name){if(name==='__cur')return queue.length?queue:ALL;if(name==='latest')return LATEST.map(byKey).filter(Boolean);if(name==='favs')return favs().map(byKey).filter(Boolean);if(name==='search')return searchList;if(name&&name.startsWith('lecture-'))return L.lecture.filter(x=>x.kind===name.slice(8));return L[name]||ALL}
+window.onYouTubeIframeAPIReady=function(){mpCreate();yt=new YT.Player('ytp',{width:200,height:200,playerVars:{playsinline:1,controls:0,rel:0,disablekb:1},events:{onReady:()=>{ytReady=true;if(pending){const p=pending;pending=null;ytLoad(p)}},onStateChange:onYtState,onError:()=>{toast('تعذر التشغيل، جرّب المشاهدة');setBtn('play')}}})};
 (function(){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.async=true;document.head.appendChild(s)})();
+function route(k,listName){const it=byKey(k);if(!it)return;if(it.type==='surah'||!ytId(it.yt))playKey(k,listName);else openVideoKey(k,listName)}
 function playKey(k,listName,start=0){const it=byKey(k);if(!it)return;queue=listFor(listName);qi=queue.findIndex(x=>key(x)===k);if(qi<0){queue=[it];qi=0}play(it,start)}
 function play(it,start=0){
   stopEngines();playingKey=key(it);userPaused=false;showPlayer(it);setBtn('load');
@@ -1014,9 +1048,31 @@ function mediaSession(it){if(!('mediaSession' in navigator))return;try{const ms=
 document.addEventListener('visibilitychange',()=>{if(engine==='yt'&&playingKey&&!userPaused)[250,900].forEach(ms=>setTimeout(()=>{try{if(yt.getPlayerState()===2&&!userPaused)yt.playVideo()}catch(e){}},ms))});
 
 /* ═══ الفيديو ═══ */
-function openVideo(it,start=0){const id=ytId(it.yt);if(!id)return;try{if(isPlaying){userPaused=true;doPause()}}catch(e){}
-  $('m-title').textContent=it.title;$('m-sub').textContent=it.sub||SHEIKH;$('m-link').href=it.yt;$('m-yt').src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&start='+Math.floor(start);$('mback').classList.add('open')}
-function closeVideo(){$('m-yt').src='';$('mback').classList.remove('open')}
+let mp=null,mpReady=false,mPending=null,mq=[],mi=0,mOpen=false,mFallback=false;
+function mpCreate(){if(mp||!window.YT||!YT.Player)return;mp=new YT.Player('m-host',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,autoplay:1,modestbranding:1},
+  events:{onReady:()=>{mpReady=true;if(mPending){const j=mPending;mPending=null;mp.loadVideoById(j)}},
+    onStateChange:e=>{if(e.data===0&&st.get('bader-auto',true))setTimeout(()=>mNext(true),700);if(e.data===1){try{st.set('bader-last',{k:key(mq[mi]),t:Math.floor(mp.getCurrentTime()||0),v:1})}catch(x){}}}}})}
+function openVideoKey(k,listName,start=0){const it=byKey(k);if(!it||!ytId(it.yt)){it&&playKey(k,listName,start);return}
+  mq=listFor(listName).filter(x=>ytId(x.yt));mi=mq.findIndex(x=>key(x)===k);if(mi<0){mq=[it];mi=0}showVideo(start)}
+function showVideo(start=0){const it=mq[mi],id=ytId(it.yt);
+  try{if(isPlaying){userPaused=true;doPause()}}catch(e){}
+  $('m-title').textContent=it.title;$('m-sub').textContent=it.sub||SHEIKH;$('m-link').href=it.yt;
+  $('m-prev').disabled=mi<=0;$('m-next').disabled=mi>=mq.length-1;
+  $('m-fav').classList.toggle('on',isFav(key(it)));
+  $('m-qh').style.display=$('m-q').style.display=mq.length>1?'':'none';
+  $('m-q').innerHTML=mq.map((x,i)=>`<button class="mqi ${i===mi?'cur':''}" data-mi="${i}"><span class="qn">${i===mi?'▶':ar(i+1)}</span><span class="qt"><img src="${thumb(x.yt)}" alt="" loading="lazy"><span>يعرض الآن</span></span><b>${esc(x.title)}</b></button>`).join('');
+  if(!mp&&window.YT&&YT.Player)mpCreate();
+  if(mpReady)mp.loadVideoById({videoId:id,startSeconds:start});
+  else if(mp)mPending={videoId:id,startSeconds:start};
+  else{mFallback=true;$('m-vid').innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&start=${Math.floor(start)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube"></iframe>`}
+  st.set('bader-last',{k:key(it),t:start,v:1});
+  if(!mOpen){mOpen=true;$('mback').classList.add('open');document.body.style.overflow='hidden';try{history.pushState({p:current,m:1},'')}catch(e){}}
+  const c=$('m-q').querySelector('.cur');if(c)setTimeout(()=>c.scrollIntoView({block:'nearest'}),60);$('mback').querySelector('.modal').scrollTop=0}
+function mNext(auto){if(mi<mq.length-1){mi++;showVideo(0)}else if(auto)toast('انتهت القائمة')}
+function mPrev(){if(mi>0){mi--;showVideo(0)}}
+function openVideo(it,start=0){openVideoKey(key(it),'__cur',start)}
+function closeVideo(fromPop){if(!mOpen)return;mOpen=false;try{mp&&mp.stopVideo()}catch(e){}if(mFallback){const f=$('m-vid').querySelector('iframe');if(f)f.src='about:blank'}
+  $('mback').classList.remove('open');document.body.style.overflow='';renderResume();if(!fromPop&&history.state&&history.state.m){try{history.back()}catch(e){}}}
 
 /* ═══ التثبيت والمشاركة ═══ */
 let bip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
@@ -1072,21 +1128,22 @@ function applyTheme(dark){document.body.classList.toggle('dark',dark);document.d
 document.addEventListener('click',e=>{const t=e.target;
   const fv=t.closest('[data-fav]');if(fv){e.stopPropagation();toggleFav(fv.dataset.fav);return}
   const pg=t.closest('[data-page]');if(pg){go(pg.dataset.page);return}
-  const pl=t.closest('[data-play]');if(pl){playKey(pl.dataset.play,pl.dataset.list);return}
+  const pl=t.closest('[data-play]');if(pl){route(pl.dataset.play,pl.dataset.list);return}
+  const mqi=t.closest('[data-mi]');if(mqi){mi=+mqi.dataset.mi;showVideo(0);return}
   if(t.closest('[data-soon]')){toast('التسجيل قريباً بإذن الله');return}
   const qf=t.closest('[data-qf]');if(qf){qFilter=qf.dataset.qf;renderQuran();markPlaying();return}
   const lt=t.closest('[data-lt]');if(lt){lTab=lt.dataset.lt;renderLectures();markPlaying();return}
   const dt=t.closest('[data-dt]');if(dt){dTab=dt.dataset.dt;renderAdhkar();return}
   const dc=t.closest('[data-dc]');if(dc){const id=+dc.dataset.dc,s=st.get('dh-'+dTab,{}),it=ADHKAR[dTab].items.find(x=>x.id===id),c=s[id]??it.count;if(c<=0)return;s[id]=c-1;st.set('dh-'+dTab,s);if(navigator.vibrate)navigator.vibrate(s[id]?12:[30,40,30]);renderAdhkar();return}
   if(t.closest('#dh-reset')){st.set('dh-'+dTab,{});renderAdhkar();toast('أُعيد العدّ');return}
-  if(t.closest('#play-latest')){const f=byKey(LATEST[0]);f&&playKey(LATEST[0],'latest');return}
+  if(t.closest('#play-latest')){route(LATEST[0],'latest');return}
   if(t.closest('#h-share')||t.closest('#m-share')){closeSheets();share();return}
   if(t.closest('#m-install')){install();return}
   if(t.closest('#h-bell')||t.closest('#m-push')||t.closest('#j-on')){closeSheets();enablePush();return}
   if(t.closest('#j-x')){try{localStorage.setItem('bader-join-hidden',String(Date.now()))}catch(e){}$('join').style.display='none';return}
   if(t.closest('#j-install')){install();return}
   if(t.closest('#j-copy')){try{navigator.clipboard.writeText('https://baderalbisher.com')}catch(e){}toast('تم نسخ الرابط — افتحه في Safari أو Chrome');return}
-  if(t.closest('#resume')){const r=st.get('bader-last',null);if(r){const it=byKey(r.k);it&&playKey(r.k,it.type,Math.max(0,(r.t||0)-3))}return}
+  if(t.closest('#resume')){const r=st.get('bader-last',null);if(r){const it=byKey(r.k);if(it){const s0=Math.max(0,(r.t||0)-3);r.v&&ytId(it.yt)?openVideoKey(r.k,it.type,s0):playKey(r.k,it.type,s0)}}return}
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}if(e.key==='Escape'){closeVideo();closeSheets()}});
 document.addEventListener('input',e=>{const id=e.target.id,v=e.target.value;
@@ -1097,10 +1154,13 @@ $('more-tab').onclick=()=>openSheet('sheet');$('ov').onclick=closeSheets;
 $('theme').onclick=()=>{const d=!document.body.classList.contains('dark');applyTheme(d);st.set('bader-theme2',d?'dark':'light')};
 $('pl-play').onclick=toggle;$('pl-next').onclick=()=>next();$('pl-prev').onclick=prev;$('pl-close').onclick=closePlayer;
 $('pl-fav').onclick=()=>playingKey&&toggleFav(playingKey);
-$('pl-vid').onclick=$('pl-cov').onclick=()=>{const it=byKey(playingKey);if(it&&ytId(it.yt))openVideo(it,curTime());else if(it)toast('هذه المادة صوتية فقط')};
+$('pl-vid').onclick=$('pl-cov').onclick=()=>{const it=byKey(playingKey);if(it&&ytId(it.yt))openVideoKey(playingKey,'__cur',curTime());else if(it)toast('هذه المادة صوتية فقط')};
 $('pl-bar').addEventListener('pointerdown',seek);
-$('m-close').onclick=closeVideo;$('mback').onclick=e=>{if(e.target===$('mback'))closeVideo()};
-window.addEventListener('popstate',e=>go((e.state&&e.state.p)||(location.hash.slice(1)||'home'),false));
+$('m-close').onclick=()=>closeVideo();$('mback').onclick=e=>{if(e.target===$('mback'))closeVideo()};
+$('m-next').onclick=()=>mNext();$('m-prev').onclick=mPrev;
+$('m-fav').onclick=()=>{const k=key(mq[mi]);toggleFav(k);$('m-fav').classList.toggle('on',isFav(k))};
+(function(){const a=$('m-auto'),set=v=>{a.classList.toggle('on',v);a.setAttribute('aria-checked',v)};set(st.get('bader-auto',true));a.onclick=()=>{const v=!st.get('bader-auto',true);st.set('bader-auto',v);set(v)}})();
+window.addEventListener('popstate',e=>{if(mOpen){closeVideo(true);return}go((e.state&&e.state.p)||(location.hash.slice(1)||'home'),false)});
 
 applyTheme(st.get('bader-theme2','dark')!=='light');
 const first=location.hash.slice(1);go(pages.includes(first)?first:'home',false);history.replaceState({p:current},'','#'+current);
