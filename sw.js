@@ -1,7 +1,7 @@
 // الشيخ بدر البشر — service worker: كاش + إشعارات
-const V='bader-v2';
+const V='bader-v3';
 const VAPID_PUBLIC_KEY='BENiBr-Vjj82V_3EkspLFhIYak9ISFsW6tLkYjLEBHzEMEAl0w6fUtMogrm5MMkEC902eTjfBdBKagSNRaAkhrk';
-const SHELL=['/','/index.html','/bader-albisher.jpg','/icon-192.png','/icon-512.png','/manifest.webmanifest'];
+const SHELL=['/','/index.html','/bader-albisher.jpg','/bader-hero.jpg','/icon-192.png','/icon-512.png','/manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

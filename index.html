@@ -17,6 +17,7 @@
 <meta property="og:url" content="https://baderalbisher.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" as="image" href="/bader-hero.jpg" fetchpriority="high">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -146,14 +147,36 @@ main{position:relative;z-index:1}
 .wrap{max-width:600px;margin:0 auto;padding:0 16px}
 
 /* ═══ الرئيسية ═══ */
-.hero{position:relative;overflow:hidden;padding:26px 20px 30px;text-align:center;
-  background:radial-gradient(70% 55% at 50% 30%,rgba(30,122,92,.32),transparent 70%),radial-gradient(60% 50% at 50% 38%,rgba(217,180,95,.16),transparent 70%)}
-.hero::before{content:"";position:absolute;left:50%;top:-20px;width:780px;height:780px;margin-left:-390px;pointer-events:none;opacity:.55;
-  background:repeating-conic-gradient(from 0deg,rgba(232,201,122,.07) 0deg 3deg,transparent 3deg 22.5deg);-webkit-mask:radial-gradient(circle at 50% 38%,#000 0,transparent 52%);mask:radial-gradient(circle at 50% 38%,#000 0,transparent 52%);animation:raysSpin 60s linear infinite}
+.hero{position:relative;padding:0 0 26px}
+.hero-body{padding:0 16px}
+.xa-hero{position:relative;overflow:hidden;background:#0A0E0C;padding-bottom:118px}
+.xa-hero img{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;aspect-ratio:900/1097;animation:heroIn 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroIn{from{transform:scale(1.08);opacity:.4}to{transform:none;opacity:1}}
+.xa-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,14,12,.45) 0%,transparent 14%,transparent 58%,rgba(10,14,12,.75) 80%,var(--bg) 100%)}
+.xa-rays{position:absolute;left:50%;top:34%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(232,201,122,.09) 0deg 3deg,transparent 3deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 9%,#000 16%,transparent 44%);mask:radial-gradient(circle,transparent 9%,#000 16%,transparent 44%);animation:raysSpin 80s linear infinite}
 @keyframes raysSpin{to{transform:rotate(360deg)}}
+.xa-txt{position:absolute;right:20px;left:20px;bottom:14px;z-index:2;text-align:center}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;color:#F2D893;padding:5px 14px;border-radius:999px;background:rgba(10,14,12,.45);border:1px solid rgba(242,216,147,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kick i{width:8px;height:8px;border-radius:50%;background:#D9B45F;box-shadow:0 0 10px #D9B45F}
+.h-name{font-family:var(--font-display);font-weight:800;font-size:clamp(2.8rem,13vw,4.4rem);line-height:1.12;margin:6px 0 0;padding-top:.14em;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45));
+  background:linear-gradient(100deg,#fff 0%,#fff 38%,#F2D893 50%,#fff 62%,#fff 100%);background-size:260% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nameSheen 7s ease-in-out 1.2s infinite}
+@keyframes nameSheen{0%,55%{background-position:120% 0}100%{background-position:-20% 0}}
+.h-orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 2px}
+.h-orn i{height:1px;width:64px;background:linear-gradient(90deg,transparent,#c9a84c)}
+.h-orn i:last-child{background:linear-gradient(270deg,transparent,#c9a84c)}
+.h-orn b{width:7px;height:7px;transform:rotate(45deg);background:#e8c97a;box-shadow:0 0 10px rgba(232,201,122,.8)}
+.h-sub{margin:6px auto 0;max-width:420px;font-size:.95rem;line-height:1.75;color:#E3D9BF;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+body:not(.dark) .xa-hero::after{background:linear-gradient(180deg,rgba(10,14,12,.45) 0%,transparent 14%,transparent 58%,rgba(10,14,12,.85) 80%,rgba(10,14,12,.97) 93%,var(--bg) 100%)}
+@media (min-width:700px){
+  .xa-hero{max-width:640px;margin:22px auto 0;border-radius:30px;border:1px solid rgba(217,180,95,.3);padding-bottom:128px}
+  .xa-hero img{max-width:430px}
+  .xa-hero::after,body:not(.dark) .xa-hero::after{background:linear-gradient(180deg,transparent 55%,rgba(10,14,12,.92) 100%)}
+}
+/* نجمة الصورة (صفحة النبذة) */
 .h-star{position:relative;width:min(70vw,290px);aspect-ratio:1;margin:6px auto 0}
 .h-star .ph{position:absolute;inset:6%;-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;background:#000}
-.h-star .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.12)}
+.h-star .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .h-star .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,248,231,.28) 50%,transparent 65%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite}
 @keyframes sheen{0%,60%{background-position:130% 0}100%{background-position:-30% 0}}
 .h-star svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -161,12 +184,6 @@ main{position:relative;z-index:1}
 .h-star .fr2{fill:none;stroke:rgba(217,180,95,.35);stroke-width:1}
 .h-star .dots circle{fill:#e8c97a}
 .h-star .slow{transform-origin:center;animation:raysSpin 90s linear infinite}
-.kick{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:600;font-size:.9rem;color:var(--g3)}
-.kick i{width:8px;height:8px;border-radius:50%;background:#D9B45F;box-shadow:0 0 10px #D9B45F}
-.h-name{font-family:var(--font-display);font-weight:800;font-size:clamp(2.6rem,12vw,4.2rem);line-height:1.15;margin:.05em 0 0;padding-top:.12em;
-  background:linear-gradient(100deg,var(--text) 0%,var(--text) 38%,var(--g3) 50%,var(--text) 62%,var(--text) 100%);background-size:260% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nameSheen 7s ease-in-out 1s infinite}
-@keyframes nameSheen{0%,55%{background-position:120% 0}100%{background-position:-20% 0}}
-.h-sub{margin:8px auto 0;max-width:420px;font-size:.98rem;line-height:1.7;color:var(--text2)}
 .cta{display:flex;gap:10px;max-width:520px;margin:20px auto 0}
 .btn{height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.05rem;transition:transform .15s,box-shadow .2s}
 .btn:active{transform:scale(.97)}
@@ -478,7 +495,7 @@ footer a{color:#F2D893}
       </defs>
       <circle class="glow" r="100"/><circle class="ring" r="96"/>
       <circle class="wave" r="96"/><circle class="wave wave2" r="96"/>
-      <g class="in-photo" clip-path="url(#inClip)"><image x="-80" y="-86" width="160" height="172" preserveAspectRatio="xMidYMid slice" href="/bader-albisher.jpg"/><rect class="in-sweep" x="-160" y="-80" width="70" height="160" fill="url(#inSweepG)"/></g>
+      <g class="in-photo" clip-path="url(#inClip)"><image x="-80" y="-80" width="160" height="160" preserveAspectRatio="xMidYMid slice" href="/bader-hero.jpg"/><rect class="in-sweep" x="-160" y="-80" width="70" height="160" fill="url(#inSweepG)"/></g>
       <path class="fillstar" d="M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z"/>
       <path class="st" d="M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z"/>
       <path class="st st2" transform="scale(.62) rotate(22.5)" d="M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z"/>
@@ -881,7 +898,7 @@ function card(it,list){const k=key(it);return `<div class="xc" role="button" tab
 const listHTML=(arr,list,empty='لا توجد مواد مضافة حالياً، ترقبوا الجديد بإذن الله.')=>arr.length?`<div class="list">${arr.map(x=>card(x,list)).join('')}</div>`:`<div class="empty">${empty}</div>`;
 
 /* ═══ الرئيسية ═══ */
-function starFrame(){return `<div class="ph"><img src="${PHOTO}" alt="${SHEIKH}"></div><svg viewBox="-100 -100 200 200" aria-hidden="true"><g class="slow"><path class="fr2" transform="scale(1.13) rotate(22.5)" d="M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z"/></g><path class="fr" transform="scale(1.06)" d="M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z"/><g class="dots"><circle cx="0" cy="-97" r="2.4"/><circle cx="68.6" cy="-68.6" r="2.4"/><circle cx="97" cy="0" r="2.4"/><circle cx="68.6" cy="68.6" r="2.4"/><circle cx="0" cy="97" r="2.4"/><circle cx="-68.6" cy="68.6" r="2.4"/><circle cx="-97" cy="0" r="2.4"/><circle cx="-68.6" cy="-68.6" r="2.4"/></g></svg>`}
+function starFrame(){return `<div class="ph"><img src="/bader-hero.jpg" alt="${SHEIKH}"></div><svg viewBox="-100 -100 200 200" aria-hidden="true"><g class="slow"><path class="fr2" transform="scale(1.13) rotate(22.5)" d="M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z"/></g><path class="fr" transform="scale(1.06)" d="M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z"/><g class="dots"><circle cx="0" cy="-97" r="2.4"/><circle cx="68.6" cy="-68.6" r="2.4"/><circle cx="97" cy="0" r="2.4"/><circle cx="68.6" cy="68.6" r="2.4"/><circle cx="0" cy="97" r="2.4"/><circle cx="-68.6" cy="68.6" r="2.4"/><circle cx="-97" cy="0" r="2.4"/><circle cx="-68.6" cy="-68.6" r="2.4"/></g></svg>`}
 function dailySurah(){const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return L.surah[n%L.surah.length]}
 function renderHome(){
   const latest=LATEST.map(byKey).filter(Boolean), ds=dailySurah();
@@ -889,15 +906,23 @@ function renderHome(){
   const urow=(page,icon,t,s)=>`<button class="urow" data-page="${page}"><span class="uic">${ico(icon)}</span><span class="ut"><b>${t}</b><small>${s}</small></span>${ico('i-chev','i chev')}</button>`;
   $('page-home').innerHTML=`
   <div class="hero">
-    <div class="h-star">${starFrame()}</div>
-    <div class="kick"><i></i>الشيخ</div>
-    <h1 class="h-name">بدر البشر</h1>
-    <p class="h-sub">إمام وخطيب مسجد فهد المسعود بالفنيطيس، حافظ لكتاب الله ومُجاز بروايته</p>
+    <div class="xa-hero">
+      <img src="/bader-hero.jpg" alt="${SHEIKH}" fetchpriority="high">
+      <span class="xa-rays" aria-hidden="true"></span>
+      <div class="xa-txt">
+        <div class="kick"><i></i>الشيخ</div>
+        <h1 class="h-name">بدر البشر</h1>
+        <div class="h-orn" aria-hidden="true"><i></i><b></b><i></i></div>
+        <p class="h-sub">إمام وخطيب مسجد فهد المسعود بالفنيطيس<br>حافظ لكتاب الله ومُجاز بروايته</p>
+      </div>
+    </div>
+    <div class="hero-body">
     <div class="cta"><button class="btn gold" id="play-latest"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>استمع للجديد</button><button class="btn ic" id="h-bell" aria-label="تفعيل الإشعارات">${ico('i-bell')}</button></div>
     <div class="ayah"><p>﴿وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ﴾</p><span>سورة الإسراء، ٨٢</span></div>
     <div id="join" role="region" aria-label="الإشعارات"></div>
     <div class="hs">${ico('i-search')}<input id="home-search" type="search" placeholder="ابحث عن سورة أو تلاوة..." autocomplete="off"></div>
     <button class="resume" id="resume"><span class="pp">${playIco}</span><span class="rt"><small>أكمل من حيث توقفت</small><b id="resume-t">—</b></span></button>
+    </div>
   </div>
   <div class="wrap">
     <div class="h2"><h2>جديد الشيخ</h2></div>
