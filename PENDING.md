@@ -10,3 +10,4 @@
 8. المصحف: إضافة سورة سبأ (٣٤) — https://youtu.be/poV8TfbSwn0
 9. تلاوات مميزة: سورة سبأ تراويح 2022 — https://youtu.be/xTkNnNO0vHw
 10. المصحف: إضافة سورة فاطر (٣٥) — https://youtu.be/ag6PqGkmSGY
+11. تلاوات مميزة: سورة فاطر تراويح 2022 — https://youtu.be/ZKy1viBofm4
