@@ -7,3 +7,4 @@
 5. تلاوات مميزة: سورة العنكبوت (2023) — https://youtu.be/SrHL1fidNqI
 6. تلاوات مميزة: هل تظن أنك ستُترك بلا ابتلاء؟ سورة العنكبوت (2025) — https://youtu.be/LLk8CiBHSbM
 7. المصحف: إضافة سورة الروم (٣٠) — https://youtu.be/KYPXF7WyQ8I
+8. المصحف: إضافة سورة سبأ (٣٤) — https://youtu.be/poV8TfbSwn0
