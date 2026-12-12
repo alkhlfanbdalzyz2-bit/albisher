@@ -4,3 +4,4 @@
 2. المصحف: إضافة سورة الشعراء (٢٦) — https://youtu.be/77JfhBhtSPM
 3. المصحف: إضافة سورة العنكبوت (٢٩) — https://youtu.be/xDl1r4iQ9ls
 4. تلاوات مميزة: تلاوة تفسيرية لسورة الشعراء بمقام البيات (2023) — https://youtu.be/NcxoOlCY1LI
+5. تلاوات مميزة: سورة العنكبوت (2023) — https://youtu.be/SrHL1fidNqI
